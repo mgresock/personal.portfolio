@@ -1157,13 +1157,23 @@ body::before {
 .org-mark.video { background: #ec3348; color: white; }
 .org-mark.letters { color: #dbcaff; font: bold 1.1rem Georgia, serif; }
 .work-timeline .org-mark { height: 56px; }
-.brand-tile { background: #fff; color: #111; }
+/* Give work logos the same dark canvas as the rest of the timeline.
+   Screen blending also removes the light matte in raster wordmarks. */
+.work-timeline .brand-tile {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+}
+.work-timeline .brand-tile img {
+  filter: grayscale(1) invert(1) contrast(1.65);
+  mix-blend-mode: screen;
+}
 .brand-tile img { width: 100%; height: 48px; object-fit: contain; }
 .brand-tile img + span { display: none; }
 .brand-tile.wordmark img { width: 84%; height: 36px; }
 .brand-tile.wordmark span { font: 900 0.8rem Arial, sans-serif; letter-spacing: -0.04em; }
 .brand-tile.university img { width: 44px; height: 44px; }
-.brand-tile.university span { color: #b31b1b; font: bold 1.3rem Georgia, serif; }
+.brand-tile.university span { color: #ff9095; font: bold 1.3rem Georgia, serif; }
 .brand-tile.app img { object-fit: cover; }
 
 .timeline-org {
@@ -1943,6 +1953,7 @@ body::before {
   .timeline-header { column-gap: 12px; }
   .timeline-header .org-mark { align-self: start; }
   .footer-links { gap: 12px; }
+  .footer-social { flex-basis: 100%; }
   .project-feature-header { flex-direction: column; align-items: flex-start; }
   .project-detail-row { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
   .project-detail-val, .timeline-org { overflow-wrap: anywhere; }
