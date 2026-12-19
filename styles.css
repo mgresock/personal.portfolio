@@ -636,53 +636,41 @@ body::before {
   opacity: 0.7;
 }
 
-/* ── MyTube card ──────────────────────────────────── */
-.bento-mytube-card {
+/* ── Incoming internship ─────────────────────────────── */
+.bento-blackrock {
   justify-content: space-between;
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
-  gap: 16px;
+  gap: 24px;
+  background-color: #0d182b;
 }
-
-.bento-mytube-card::after {
+.bento-blackrock::after {
   content: '';
   position: absolute;
-  top: -60px;
-  right: -60px;
-  width: 220px;
-  height: 220px;
-  background: radial-gradient(circle, rgba(91, 138, 240, 0.1) 0%, transparent 65%);
+  inset: 0;
+  background: radial-gradient(circle, #a1beff55 1px, transparent 1.2px) 0 0 / 12px 12px;
+  mask-image: radial-gradient(ellipse 50% 85% at 106% 48%, #000, transparent);
   pointer-events: none;
 }
-
-.bento-mytube-header {
+.internship-heading {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 14px;
+  color: #9ebdff;
 }
-
-.bento-mytube-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, rgba(91,138,240,0.18), rgba(139,92,246,0.18));
-  border: 1px solid rgba(91,138,240,0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 0 0 1px rgba(91,138,240,0.15), 0 4px 14px rgba(0,0,0,0.35);
+.internship-heading .bento-tag { margin: 0; color: inherit; }
+.internship-arrow { font-size: 1.4rem; line-height: 1; }
+.bento-blackrock .blackrock-logo {
+  width: min(205px, 92%);
+  color: #fff;
+  background: transparent;
+  font: 900 2rem/1.2 Arial, sans-serif;
+  letter-spacing: -.055em;
 }
-
-.bento-mytube-icon::after {
-  content: '';
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 7px 0 7px 13px;
-  border-color: transparent transparent transparent var(--blue);
-  margin-left: 3px;
+.bento-blackrock .blackrock-logo img { height: auto; filter: brightness(0) invert(1); }
+.bento-blackrock .bento-sub { color: #a5b7db; }
+@media (prefers-reduced-motion: no-preference) {
+  .internship-arrow, .bento-blackrock::after { transition: translate .35s ease; }
+  .bento-blackrock:hover .internship-arrow { translate: 5px 0; }
+  .bento-blackrock:hover::after { translate: -12px 0; }
 }
 
 /* ── Research card ────────────────────────────────── */
