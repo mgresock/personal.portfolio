@@ -6,6 +6,24 @@
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.dev-icons-row, .bento-grid, .interest-pills, .skill-groups, .contact-methods').forEach(group => {
+  Array.from(group.children).forEach((el, i) => {
+    el.style.setProperty('--delay', Math.min(i * (group.children.length > 6 ? 35 : 70), 490) + 'ms');
+  });
+});
+
+// Keep pointer lighting inside the current card.
+document.querySelectorAll('.bento-cell, .timeline-item, .project-feature-card, .edu-card-v2, .contact-card, .dev-skills-card, .cta-banner').forEach(card => {
+  card.classList.add('spotlight');
+  card.addEventListener('pointermove', e => {
+    if (reduceMotion?.matches || e.pointerType !== 'mouse') return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--light-x', (e.clientX - rect.left) + 'px');
+    card.style.setProperty('--light-y', (e.clientY - rect.top) + 'px');
+  }, { passive: true });
+});
+
 // ── Scroll reveal ────────────────────────────────────────
 const revealObs = new IntersectionObserver(entries => {
   entries.forEach(e => {
@@ -77,7 +95,7 @@ function scramble(el, finalText, duration = 1400) {
 }
 
 const scrambleEl = document.querySelector('.scramble');
-if (scrambleEl) {
+if (scrambleEl && !reduceMotion?.matches) {
   const text = scrambleEl.dataset.text || scrambleEl.textContent.trim();
   scrambleEl.dataset.text = text;
   setTimeout(() => scramble(scrambleEl, text, 1400), 350);
@@ -86,6 +104,7 @@ if (scrambleEl) {
 // ── Magnetic buttons ─────────────────────────────────────
 document.querySelectorAll('.magnetic').forEach(btn => {
   btn.addEventListener('mousemove', e => {
+    if (reduceMotion?.matches) return;
     const rect = btn.getBoundingClientRect();
     const dx = (e.clientX - (rect.left + rect.width  / 2)) * 0.32;
     const dy = (e.clientY - (rect.top  + rect.height / 2)) * 0.32;
@@ -121,3 +140,76 @@ document.querySelectorAll('[data-contact-form]').forEach(form => {
       `&body=${encodeURIComponent(body)}`;
   });
 });
+
+// Keep a readable mark if a remote wordmark is unavailable.
+document.querySelectorAll('.brand-tile img').forEach(img => {
+  const fallback = () => img.remove();
+  img.addEventListener('error', fallback, { once: true });
+  if (img.complete && !img.naturalWidth) fallback();
+});
+
+// A small orbit follows the pointer and becomes an action label beside links.
+function setupPointer() {
+  const mode = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+  const root = document.documentElement;
+  const ring = document.createElement('div');
+  const label = document.createElement('span');
+  ring.className = 'pointer-ring';
+  ring.setAttribute('aria-hidden', 'true');
+  ring.append(label);
+  document.body.append(ring);
+
+  function actionFor(el) {
+    const link = el.closest('a, button');
+    if (!link) return '';
+    if (link.dataset.cursor) return link.dataset.cursor;
+    if (link.matches('button')) return link.type === 'submit' ? 'Draft' : 'Menu';
+    if (link.protocol === 'mailto:') return 'Email';
+    if (link.pathname.endsWith('.pdf')) return 'PDF';
+    if (link.origin !== location.origin) return 'Visit';
+    const page = link.pathname.split('/').pop().replace(/\.html$/, '');
+    return ({
+      experience: 'Work', projects: 'View', education: 'Study', contact: 'Hello',
+      about: 'About', index: 'Home', '': 'Home',
+    })[page] || 'Open';
+  }
+
+  function hide() {
+    root.classList.remove('has-pointer');
+    ring.classList.remove('pressed');
+  }
+
+  function follow(event) {
+    if (!mode.matches || event.pointerType !== 'mouse' ||
+        event.target.closest('input, textarea, select, [contenteditable="true"]')) {
+      hide();
+      return;
+    }
+    const action = actionFor(event.target);
+    if (action !== label.textContent) {
+      label.textContent = action;
+      ring.toggleAttribute('data-label', !!action);
+    }
+    let x = event.clientX;
+    let y = event.clientY;
+    if (action) {
+      // Leave the target and click point unobstructed, even near viewport edges.
+      x += x > window.innerWidth - 66 ? -34 : 34;
+      y += y < 68 ? 36 : -36;
+    }
+    ring.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    root.classList.add('has-pointer');
+  }
+
+  document.addEventListener('pointermove', follow, { passive: true });
+  document.addEventListener('pointerover', follow);
+  document.addEventListener('pointerdown', e => ring.classList.toggle('pressed', e.pointerType === 'mouse'));
+  window.addEventListener('pointerup', () => ring.classList.remove('pressed'));
+  root.addEventListener('pointerleave', hide);
+  document.addEventListener('pointercancel', hide);
+  document.addEventListener('visibilitychange', hide);
+  window.addEventListener('blur', hide);
+  mode.addEventListener('change', hide);
+}
+
+if (window.matchMedia) setupPointer();
