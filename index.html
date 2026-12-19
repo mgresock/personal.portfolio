@@ -41,11 +41,11 @@
       <div class="hero-text-panel">
         <div class="hero-text-inner">
           <div class="hero-eyebrow">Cornell ORIE &amp; CS · Class of '28</div>
-          <h1><span class="scramble" data-text="Matt Gresock">Matt Gresock</span></h1>
+          <h1><span class="scramble" data-text="Matt Gresock" aria-label="Matt Gresock">Matt Gresock</span></h1>
           <p class="hero-sub">Software Engineering · Quantitative Finance</p>
           <p class="hero-desc">
-            I’m joining BlackRock’s Aladdin Wealth Tech team as a software engineer intern in summer 2027.
-            At Cornell, I build models and software to estimate what professional sports teams are worth.
+            I’m joining <a class="highlight" href="experience.html#blackrock">BlackRock’s Aladdin Wealth Tech team</a> as a software engineer intern in summer 2027.
+            At Cornell, I build models and software to estimate <a class="highlight" href="experience.html#research">what professional sports teams are worth</a>.
           </p>
           <div class="hero-cta">
             <a href="experience.html" class="btn btn-primary magnetic">View experience →</a>
@@ -100,6 +100,23 @@
             <div class="bento-title">Multi-Agent Prediction Market Engine</div>
           </div>
           <div class="bento-sub">I built a C++ trading engine for Polymarket and trained six agents to compete in the same market.</div>
+          <svg class="market-art" aria-hidden="true" viewBox="0 0 460 84" fill="none">
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M20 0H0V20" stroke="#97adff" stroke-opacity=".18"/>
+              </pattern>
+              <linearGradient id="trace">
+                <stop stop-color="#4da3ff"/><stop offset=".58" stop-color="#aa8bff"/><stop offset="1" stop-color="#60f2cd"/>
+              </linearGradient>
+            </defs>
+            <rect width="460" height="84" fill="url(#grid)"/>
+            <g stroke="url(#trace)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+              <path pathLength="1" opacity=".45" d="M4 18L56 60 103 32 172 71 223 41 262 51 331 45 382 19 425 55 454 45"/>
+              <path pathLength="1" opacity=".7" d="M4 48L36 26 85 61 123 55 146 25 197 42 256 17 291 37 340 22 375 63 454 30"/>
+              <path pathLength="1" stroke-width="3" d="M4 71L36 51 56 56 85 32 104 40 127 26 146 46 172 34 197 55 223 61 256 37 290 40 331 12 351 26 375 40 405 23 424 29 454 7"/>
+            </g>
+            <circle cx="454" cy="7" r="4.5" fill="#60f2cd"/>
+          </svg>
           <ul class="bento-feature-list">
             <li>The engine matches orders, measures liquidity, and estimates fair value.</li>
             <li>Each agent learns a trading strategy through reinforcement learning in PyTorch.</li>

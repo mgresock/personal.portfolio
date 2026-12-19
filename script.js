@@ -34,6 +34,7 @@ const revealObs = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
+document.querySelectorAll('.about-story p, .home-about-text p, .project-detail-grid, .site-footer .footer-inner').forEach(el => el.classList.add('reveal'));
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
 // ── Nav toggle (mobile) ──────────────────────────────────
@@ -64,12 +65,12 @@ function scramble(el, finalText, duration = 1400) {
     h1.style.overflow = 'hidden';
   }
 
-  const frames = Math.round(duration / 16);
-  let frame = 0;
+  const start = performance.now();
   const len = finalText.length;
 
   function tick() {
-    if (frame >= frames) {
+    const progress = (performance.now() - start) / duration;
+    if (progress >= 1 || reduceMotion?.matches) {
       el.textContent = finalText;
       // Release the locked dimensions after scramble completes
       if (h1) {
@@ -79,7 +80,6 @@ function scramble(el, finalText, duration = 1400) {
       }
       return;
     }
-    const progress  = frame / frames;
     const revealed  = Math.floor(progress * len);
     let result = '';
     for (let i = 0; i < len; i++) {
@@ -88,7 +88,6 @@ function scramble(el, finalText, duration = 1400) {
       result += CHARS[Math.floor(Math.random() * CHARS.length)];
     }
     el.textContent = result;
-    frame++;
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
@@ -98,7 +97,7 @@ const scrambleEl = document.querySelector('.scramble');
 if (scrambleEl && !reduceMotion?.matches) {
   const text = scrambleEl.dataset.text || scrambleEl.textContent.trim();
   scrambleEl.dataset.text = text;
-  setTimeout(() => scramble(scrambleEl, text, 1400), 350);
+  setTimeout(() => scramble(scrambleEl, text, 900), 200);
 }
 
 // ── Magnetic buttons ─────────────────────────────────────
@@ -163,6 +162,7 @@ function setupPointer() {
     const link = el.closest('a, button');
     if (!link) return '';
     if (link.dataset.cursor) return link.dataset.cursor;
+    if (link.hash === '#research') return 'Study';
     if (link.matches('button')) return link.type === 'submit' ? 'Draft' : 'Menu';
     if (link.protocol === 'mailto:') return 'Email';
     if (link.pathname.endsWith('.pdf')) return 'PDF';
@@ -213,3 +213,46 @@ function setupPointer() {
 }
 
 if (window.matchMedia) setupPointer();
+
+// The section index follows the reader, including visits to a deep link.
+const chapters = [...document.querySelectorAll('.experience-index a')];
+if (chapters.length) {
+  const headings = chapters.map(a => document.querySelector(a.hash));
+  let scheduled = false;
+  let current = -1;
+  function syncChapter() {
+    scheduled = false;
+    let next = 0;
+    headings.forEach((heading, i) => {
+      if (heading.getBoundingClientRect().top < window.innerHeight * .38) next = i;
+    });
+    if (current === next) return;
+    chapters[current]?.removeAttribute('aria-current');
+    chapters[next].setAttribute('aria-current', 'location');
+    current = next;
+  }
+  function queueChapter() {
+    if (!scheduled) requestAnimationFrame(syncChapter);
+    scheduled = true;
+  }
+  window.addEventListener('scroll', queueChapter, { passive: true });
+  window.addEventListener('resize', queueChapter);
+  syncChapter();
+}
+
+// Rotate the surface around the cursor while its contents move independently.
+document.querySelectorAll('.hero, .page-hero, .bento-cell, .contact-card, .home-about-photo, .about-photo-wrap').forEach(panel => {
+  panel.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || reduceMotion?.matches) return;
+    const b = panel.getBoundingClientRect();
+    const x = (e.clientX - b.left) / b.width - .5;
+    const y = (e.clientY - b.top) / b.height - .5;
+    panel.style.setProperty('--dx', (x * 24).toFixed(1) + 'px');
+    panel.style.setProperty('--dy', (y * 20).toFixed(1) + 'px');
+    panel.style.setProperty('--rx', (-y * 11).toFixed(1) + 'deg');
+    panel.style.setProperty('--ry', (x * 11).toFixed(1) + 'deg');
+  }, {passive: true});
+  panel.addEventListener('pointerleave', () => {
+    for (const prop of ['--dx','--dy','--rx','--ry']) panel.style.removeProperty(prop);
+  });
+});
