@@ -10,7 +10,7 @@
   --border-hover:    rgba(91, 138, 240, 0.35);
   --text:            #e4ecf8;
   --text-muted:      #7b8db3;
-  --text-dim:        #3d5070;
+  --text-dim:        #8193b4;
   --blue:            #5b8af0;
   --blue-soft:       rgba(91, 138, 240, 0.1);
   --purple:          #8b5cf6;
@@ -477,7 +477,7 @@ body::before {
 .bento-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-template-rows: 260px 260px;
+  grid-template-rows: repeat(2, minmax(260px, auto));
   gap: 14px;
   margin-top: 0;
   margin-bottom: 80px;
@@ -599,6 +599,13 @@ body::before {
   justify-content: space-between;
   gap: 18px;
 }
+
+.bento-featured .bento-title {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.bento-featured .bento-sub { font-size: 1rem; }
 
 .bento-feature-list {
   list-style: none;
@@ -1256,6 +1263,16 @@ body::before {
   border-color: var(--border-hover);
 }
 
+.skill-groups > div {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 8px;
+  padding: 16px 0;
+}
+.skill-groups > div + div { border-top: 1px solid var(--border); }
+.skill-groups dt { font-weight: 600; }
+.skill-groups dd { color: var(--text-muted); }
+
 .dev-icons-row {
   display: flex;
   flex-wrap: wrap;
@@ -1749,8 +1766,10 @@ body::before {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
+  .nav-inner { padding: 0 16px; gap: 16px; }
+  .nav-links a { padding: 6px 8px; }
   .bento-grid {
-    grid-template-rows: 240px 240px;
+    grid-template-rows: repeat(2, minmax(240px, auto));
   }
   .hero-text-panel {
     padding: 90px 40px 90px max(32px, 4vw);
@@ -1758,6 +1777,7 @@ body::before {
 }
 
 @media (max-width: 900px) {
+  .nav-cta { display: none; }
   .bento-grid {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: none;
@@ -1881,6 +1901,7 @@ body::before {
 
   .section { padding: 56px 0; }
 
+  .skill-groups > div { grid-template-columns: 1fr; }
   .dev-icons-row { gap: 22px 28px; }
   .dev-icon-item img { width: 40px; height: 40px; }
   .dev-icon-mark { width: 40px; height: 40px; font-size: 0.72rem; }
@@ -1895,6 +1916,10 @@ body::before {
 }
 
 @media (max-width: 480px) {
+  .project-feature-header { flex-direction: column; align-items: flex-start; }
+  .project-detail-row { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
+  .project-detail-val, .timeline-org { overflow-wrap: anywhere; }
+  .cta-banner { padding: 30px 22px; }
   .hero h1 { font-size: 2.2rem; }
   .page-hero h1 { font-size: 2rem; }
   .bento-grid { grid-template-columns: 1fr; }

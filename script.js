@@ -117,7 +117,7 @@ document.querySelectorAll('[data-contact-form]').forEach(form => {
     ].join('\n');
 
     window.location.href =
-      `mailto:mcgresock@gmail.com?subject=${encodeURIComponent(subject)}` +
+      `mailto:mcg244@cornell.edu?subject=${encodeURIComponent(subject)}` +
       `&body=${encodeURIComponent(body)}`;
   });
 });

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Matt Gresock — Cornell Engineering '28</title>
-  <meta name="description" content="Matt Gresock — Cornell ORIE & CS '28, full-stack developer, undergraduate researcher, Eagle Scout. Rochester, NY." />
+  <title>Matt Gresock — Cornell Engineering '29</title>
+  <meta name="description" content="Matt Gresock — Cornell ORIE &amp; CS ’29, incoming BlackRock software engineer intern and undergraduate researcher in sports franchise valuation." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,12 +40,12 @@
     <section class="hero">
       <div class="hero-text-panel">
         <div class="hero-text-inner">
-          <div class="hero-eyebrow">Cornell ORIE &amp; CS · Class of '28</div>
+          <div class="hero-eyebrow">Cornell ORIE &amp; CS · Class of '29</div>
           <h1><span class="scramble" data-text="Matt Gresock">Matt Gresock</span></h1>
-          <p class="hero-sub">Engineer · Builder · Leader</p>
+          <p class="hero-sub">Software Engineering · Quantitative Finance</p>
           <p class="hero-desc">
-            Cornell ORIE &amp; CS double major. Building things that work — from cloud-hosted AI
-            platforms to AI-assisted research on a 40,000+ page archive. Rochester, NY &amp; Ithaca, NY.
+            I’m joining BlackRock’s Aladdin Wealth Tech team as a software engineer intern in summer 2027.
+            At Cornell, I build models and software to estimate what professional sports teams are worth.
           </p>
           <div class="hero-cta">
             <a href="experience.html" class="btn btn-primary magnetic">View experience →</a>
@@ -69,9 +69,9 @@
         <span class="ticker-item">Jazz Guitar</span>
         <span class="ticker-item">Sigma Nu</span>
         <span class="ticker-item">Kappa Theta Pi</span>
-        <span class="ticker-item">AI · Python · SQL</span>
+        <span class="ticker-item">C++ · Python · PyTorch</span>
         <span class="ticker-item">AWS · Next.js · React</span>
-        <span class="ticker-item">Cornell Research</span>
+        <span class="ticker-item">Cornell Growth Capital</span>
         <span class="ticker-item">TypeScript</span>
         <span class="ticker-item">Cornell Engineering</span>
         <span class="ticker-item">ORIE &amp; CS</span>
@@ -81,9 +81,9 @@
         <span class="ticker-item">Jazz Guitar</span>
         <span class="ticker-item">Sigma Nu</span>
         <span class="ticker-item">Kappa Theta Pi</span>
-        <span class="ticker-item">AI · Python · SQL</span>
+        <span class="ticker-item">C++ · Python · PyTorch</span>
         <span class="ticker-item">AWS · Next.js · React</span>
-        <span class="ticker-item">Cornell Research</span>
+        <span class="ticker-item">Cornell Growth Capital</span>
         <span class="ticker-item">TypeScript</span>
       </div>
     </div>
@@ -93,35 +93,27 @@
       <!-- ===== BENTO GRID ===== -->
       <div class="bento-grid reveal">
 
-        <!-- Cols 1–2, rows 1–2: ForageAI (featured) -->
-        <a href="https://foragenutrition.vercel.app" target="_blank" rel="noopener" class="bento-cell bento-forage-card bento-featured" style="grid-column: 1 / 3; grid-row: 1 / 3;">
-          <div class="bento-forage-header">
-            <div class="bento-forage-icon-sm">
-              <img src="FORAGE_LOGO.png" alt="Forage" />
-            </div>
-            <div class="bento-forage-header-text">
-              <div class="bento-tag" style="margin-bottom: 4px;">Live Project ↗</div>
-              <div class="bento-title" style="margin-bottom: 0;">ForageAI</div>
-            </div>
+        <!-- Featured project -->
+        <a href="projects.html#market-engine" class="bento-cell bento-featured" style="grid-column: 1 / 3; grid-row: 1 / 3;">
+          <div>
+            <div class="bento-tag">Featured project →</div>
+            <div class="bento-title">Multi-Agent Prediction Market Engine</div>
           </div>
-          <div class="bento-sub">Cloud-hosted, multi-user AI nutrition platform built end to end.</div>
+          <div class="bento-sub">I built a C++ trading engine for Polymarket and trained six agents to compete in the same market.</div>
           <ul class="bento-feature-list">
-            <li>PostgreSQL schemas and REST API workflows for meal logging, nutrition analysis, and progress tracking</li>
-            <li>Anthropic API pipeline that parses natural-language meals into structured macro and micronutrient data</li>
-            <li>Responsive React dashboards and data visualizations, containerized for reproducible deployment</li>
+            <li>The engine matches orders, measures liquidity, and estimates fair value.</li>
+            <li>Each agent learns a trading strategy through reinforcement learning in PyTorch.</li>
+            <li>I used Daytona to train the agents in parallel and optimize how they manage risk.</li>
           </ul>
           <div class="bento-stack-row">
-            <span class="bento-stack-pill">Next.js</span>
-            <span class="bento-stack-pill">TypeScript</span>
-            <span class="bento-stack-pill">Supabase</span>
-            <span class="bento-stack-pill">PostgreSQL</span>
-            <span class="bento-stack-pill">Anthropic API</span>
-            <span class="bento-stack-pill">Vercel</span>
+            <span class="bento-stack-pill">C++</span>
+            <span class="bento-stack-pill">PyTorch</span>
+            <span class="bento-stack-pill">Daytona</span>
           </div>
         </a>
 
         <!-- Cols 3–4, row 1: MyTube -->
-        <div class="bento-cell bento-mytube-card" style="grid-column: 3 / 5; grid-row: 1;">
+        <a href="projects.html#mytube" class="bento-cell bento-mytube-card" style="grid-column: 3 / 5; grid-row: 1;">
           <div class="bento-mytube-header">
             <div class="bento-mytube-icon"></div>
             <div class="bento-forage-header-text">
@@ -129,7 +121,7 @@
               <div class="bento-title" style="margin-bottom: 0;">MyTube</div>
             </div>
           </div>
-          <div class="bento-sub">Event-driven AWS video pipeline — S3 presigned uploads, MediaConvert transcoding, CloudFront delivery, and Cognito JWT auth.</div>
+          <div class="bento-sub">MyTube takes a video from upload to playback with Amazon S3, MediaConvert, and CloudFront.</div>
           <div class="bento-stack-row">
             <span class="bento-stack-pill">S3</span>
             <span class="bento-stack-pill">MediaConvert</span>
@@ -137,23 +129,23 @@
             <span class="bento-stack-pill">EventBridge</span>
             <span class="bento-stack-pill">RDS</span>
           </div>
-        </div>
+        </a>
 
-        <!-- Col 3, row 2: Cornell Research -->
-        <div class="bento-cell bento-research-card" style="grid-column: 3; grid-row: 2;">
-          <div class="bento-research-watermark" aria-hidden="true">AI</div>
-          <div class="bento-tag">Cornell · BeyngLab</div>
-          <div class="bento-title">Research</div>
-          <div class="bento-sub">Backend owner for a 40,000+ page digital archive — AI-assisted search and content retrieval</div>
-        </div>
+        <a href="experience.html#research" class="bento-cell bento-research-card" style="grid-column: 3; grid-row: 2;">
+          <div class="bento-research-watermark" aria-hidden="true">OR</div>
+          <div class="bento-tag">Cornell research →</div>
+          <div class="bento-title">Sports valuation</div>
+          <div class="bento-sub">An index that tracks the estimated value of professional sports franchises.</div>
+        </a>
 
-        <!-- Col 4, row 2: Cornell -->
-        <div class="bento-cell bento-cornell-card" style="grid-column: 4; grid-row: 2;">
-          <div class="bento-cornell-watermark" aria-hidden="true">ORIE</div>
-          <div class="bento-tag">Cornell Engineering · '28</div>
-          <div class="bento-title">ORIE &amp; CS</div>
-          <div class="bento-sub">Data Structures &amp; Algorithms · Object-Oriented Programming · Probability &amp; Statistics · Linear Algebra</div>
-        </div>
+        <a href="https://foragenutrition.vercel.app" target="_blank" rel="noopener" class="bento-cell bento-forage-card" style="grid-column: 4; grid-row: 2;">
+          <div class="bento-forage-icon-sm"><img src="FORAGE_LOGO.png" alt="" /></div>
+          <div>
+            <div class="bento-tag">Live project ↗</div>
+            <div class="bento-title">ForageAI</div>
+            <div class="bento-sub">Describe a meal in plain English and track your nutrition against daily goals.</div>
+          </div>
+        </a>
 
       </div>
 
@@ -170,9 +162,9 @@
               able to leave a problem unsolved.
             </p>
             <p>
-              Cornell ORIE fits the way my brain works — it lives at the intersection of math,
-              decision-making, and computation. Adding CS as a double major was the obvious next step.
-              Software is how I build the things I'm thinking about.
+              That’s how I ended up studying operations research and computer science at Cornell.
+              I like figuring out how to put a number on something uncertain, whether it’s
+              the value of a sports team or the price of a prediction market contract.
             </p>
             <a href="about.html" class="btn btn-outline">Read more →</a>
           </div>
@@ -189,6 +181,14 @@
         <h2 class="section-title reveal">What I work with</h2>
         <div class="dev-skills-card reveal">
           <div class="dev-icons-row">
+            <div class="dev-icon-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="" />
+              <span class="dev-icon-label">PyTorch</span>
+            </div>
+            <div class="dev-icon-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="" />
+              <span class="dev-icon-label">C++</span>
+            </div>
             <div class="dev-icon-item">
               <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" />
               <span class="dev-icon-label">Java</span>
@@ -265,7 +265,7 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-left">
-          <strong>Matt Gresock</strong> &nbsp;·&nbsp; Cornell ORIE &amp; CS '28 &nbsp;·&nbsp; mcgresock@gmail.com
+          <strong>Matt Gresock</strong> &nbsp;·&nbsp; Cornell ORIE &amp; CS '29 &nbsp;·&nbsp; mcg244@cornell.edu
         </div>
         <div class="footer-links">
           <a href="https://www.linkedin.com/in/matthew-gresock" target="_blank" rel="noopener">LinkedIn</a>

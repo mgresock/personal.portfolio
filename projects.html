@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects — Matt Gresock</title>
-  <meta name="description" content="Matt Gresock's projects — Forage AI nutrition app and personal portfolio site, built from scratch." />
+  <meta name="description" content="Matt Gresock’s software projects, including a C++ prediction market engine, MyTube on AWS, ForageAI, and this portfolio." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,10 +40,10 @@
       <!-- ===== PAGE HERO ===== -->
       <section class="page-hero">
         <div class="section-label">Projects</div>
-        <h1>Things I've<br><span class="gradient-text">actually shipped.</span></h1>
+        <h1>Selected<br><span class="gradient-text">projects.</span></h1>
         <p>
-          Three full projects, built solo from concept to production — a cloud-hosted AI platform,
-          an AWS video streaming service, and the site you're on right now.
+          I’ve built a prediction market engine, an AWS video streaming platform, a nutrition tracker, and this site.
+          Here’s how each one works.
         </p>
         <div style="margin-top: 28px;">
           <a href="https://github.com/mgresock" target="_blank" rel="noopener" class="btn btn-outline">View my GitHub ↗</a>
@@ -53,8 +53,52 @@
       <!-- ===== PROJECTS LIST ===== -->
       <div class="projects-list">
 
+        <!-- ===== PREDICTION MARKET ENGINE ===== -->
+        <div class="project-feature-card reveal" id="market-engine">
+          <div class="project-feature-header">
+            <div class="project-feature-logo-text" aria-hidden="true">C++</div>
+            <div class="project-feature-title-block">
+              <div class="project-feature-eyebrow">Quantitative finance · Reinforcement learning</div>
+              <h2 class="project-feature-name">Multi-Agent Prediction Market Engine</h2>
+              <div class="project-feature-tagline">Six trading agents compete in a Polymarket simulation.</div>
+            </div>
+          </div>
+
+          <div class="project-feature-body">
+            <div class="project-feature-desc">
+              <p>
+                A prediction market contract might look cheap at the best available price.
+                But how much can you actually buy at that price? I built a C++ engine that
+                matches orders and analyzes liquidity alongside its estimate of fair value.
+              </p>
+              <p>
+                I built six competing agents in PyTorch and used reinforcement learning to train them.
+                Daytona let me run training in parallel while I worked on how the agents manage risk.
+              </p>
+            </div>
+            <div class="project-detail-grid">
+              <div class="project-detail-row">
+                <div class="project-detail-key">Role</div>
+                <div class="project-detail-val">Full Stack Developer</div>
+              </div>
+              <div class="project-detail-row">
+                <div class="project-detail-key">Built</div>
+                <div class="project-detail-val">October 2026</div>
+              </div>
+              <div class="project-detail-row">
+                <div class="project-detail-key">Engine</div>
+                <div class="project-detail-val">C++ · Polymarket</div>
+              </div>
+              <div class="project-detail-row">
+                <div class="project-detail-key">Training</div>
+                <div class="project-detail-val">PyTorch · Daytona</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- ===== MYTUBE ===== -->
-        <div class="project-feature-card reveal">
+        <div class="project-feature-card reveal" id="mytube">
 
           <div class="project-feature-header">
             <div class="project-feature-logo-play"></div>
@@ -69,26 +113,18 @@
 
             <div class="project-feature-desc">
               <p>
-                MyTube is a full video-sharing platform — uploads, playback, search, channels,
-                comments, and reactions. The interesting part isn't the front end. It's what
-                happens after someone hits upload. A raw video file is useless until it's been
-                transcoded into multiple resolutions, stored durably, and served from an edge
-                network close to the viewer. That's the problem I actually wanted to solve.
+                MyTube lets users upload videos, browse channels, search, and leave comments and reactions.
+                The main engineering challenge was getting a large file from a browser to a playable video
+                without routing it through the application server.
               </p>
               <p>
-                The pipeline is event-driven. Uploads go directly to S3 using presigned URLs,
-                which keeps large files off my application servers entirely. That upload fires an
-                EventBridge event, which triggers MediaConvert to transcode the video into
-                multiple renditions. When the job completes, another event updates the database
-                and marks the video ready. Nothing polls, nothing blocks, and each stage can fail
-                and retry independently without taking the rest of the system down.
+                The browser uploads directly to S3 with a presigned URL. EventBridge triggers a
+                MediaConvert job to encode the video at multiple resolutions. When the job finishes,
+                another event marks it ready in PostgreSQL, and CloudFront delivers it to viewers.
               </p>
               <p>
-                Delivery runs through CloudFront so playback starts fast regardless of where the
-                viewer is. Auth is handled by Cognito with JWT verification on every protected
-                route. Metadata, channels, comments, and reactions live in PostgreSQL on RDS,
-                with full-text search built directly into the database rather than bolted on as
-                a separate service. The whole front end is Next.js and TypeScript.
+                I built the interface in Next.js and TypeScript, used Cognito for authentication,
+                and kept search in PostgreSQL alongside the video metadata.
               </p>
             </div>
 
@@ -112,7 +148,7 @@
               <div class="project-detail-row">
                 <div class="project-detail-key">Repo</div>
                 <div class="project-detail-val">
-                  <a href="https://github.com/mgresock" target="_blank" rel="noopener" style="color: var(--blue);">GitHub ↗</a>
+                  <a href="https://github.com/mgresock/aws_youtube_clone" target="_blank" rel="noopener" style="color: var(--blue);">GitHub ↗</a>
                 </div>
               </div>
             </div>
@@ -141,25 +177,17 @@
 
             <div class="project-feature-desc">
               <p>
-                Forage started as a question: why does tracking what you eat feel like filing taxes?
-                Every app I tried was either buried in manual entry or gave vague AI summaries that
-                weren't actually useful. I wanted something that felt like talking to a nutritionist —
-                fast, specific, and smart about what you're actually putting in your body.
+                I wanted to log a meal in the time it takes to describe it. With ForageAI, you can
+                type what you ate in one sentence and see how it fits into your daily goals.
               </p>
               <p>
-                I built the entire thing solo. The app sends natural-language food entries to
-                Anthropic's API, extracts macros and micronutrients, and maps them against a
-                user's daily targets. Meal data lives in Supabase on PostgreSQL, with schemas
-                and REST API workflows designed to support flexible per-meal logging, running
-                daily totals, user activity, and progress tracking across multiple users.
+                The app sends the description to the Anthropic API for nutrient estimates.
+                I designed the PostgreSQL schema and REST endpoints to store meals, track activity,
+                and calculate daily totals for each user.
               </p>
               <p>
-                The front end is Next.js and TypeScript. I focused heavily on the interface —
-                making the experience feel fast and uncluttered rather than clinical. The chat
-                input handles everything from a single food item to a full meal description, and
-                the React dashboards surface your day's progress and trends at a glance without
-                requiring you to dig. Containerized with Capacitor for reproducible deployment
-                and shipped on Vercel with continuous delivery from GitHub.
+                I built the dashboards in React and Next.js, used Supabase for the database,
+                and deployed the app on Vercel.
               </p>
             </div>
 
@@ -185,7 +213,7 @@
               <div class="project-detail-row">
                 <div class="project-detail-key">Repo</div>
                 <div class="project-detail-val">
-                  <a href="https://github.com/mgresock" target="_blank" rel="noopener" style="color: var(--blue);">GitHub ↗</a>
+                  <a href="https://github.com/mgresock/foragenutrition" target="_blank" rel="noopener" style="color: var(--blue);">GitHub ↗</a>
                 </div>
               </div>
             </div>
@@ -222,7 +250,7 @@
                 The design system is built on a set of CSS custom properties — a dark navy base,
                 a blue-to-purple gradient that runs consistently through type, borders, and interactive
                 states, and a type scale using Space Grotesk, Inter, and DM Mono. The site uses
-                a 12-column CSS Grid for the bento layout on the homepage and a custom two-column
+                a four-column CSS Grid for the bento layout on the homepage and a custom two-column
                 grid for the education and project cards.
               </p>
               <p>
@@ -285,7 +313,7 @@
     <div class="container">
       <div class="footer-inner">
         <div class="footer-left">
-          <strong>Matt Gresock</strong> &nbsp;·&nbsp; Cornell ORIE &amp; CS '28 &nbsp;·&nbsp; mcgresock@gmail.com
+          <strong>Matt Gresock</strong> &nbsp;·&nbsp; Cornell ORIE &amp; CS '29 &nbsp;·&nbsp; mcg244@cornell.edu
         </div>
         <div class="footer-links">
           <a href="https://www.linkedin.com/in/matthew-gresock" target="_blank" rel="noopener">LinkedIn</a>
