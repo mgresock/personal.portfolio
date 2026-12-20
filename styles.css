@@ -1172,8 +1172,14 @@ body::before {
 .brand-tile img + span { display: none; }
 .brand-tile.wordmark img { width: 84%; height: 36px; }
 .brand-tile.wordmark span { font: 900 0.8rem Arial, sans-serif; letter-spacing: -0.04em; }
-.brand-tile.university img { width: 44px; height: 44px; }
-.brand-tile.university span { color: #ff9095; font: bold 1.3rem Georgia, serif; }
+.work-timeline .brand-tile.university img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  mix-blend-mode: normal;
+  filter: none;
+}
+.brand-tile.university span { color: #ef4545; font: bold 1.3rem Georgia, serif; }
 .brand-tile.app img { object-fit: cover; }
 
 .timeline-org {
@@ -1948,7 +1954,7 @@ body::before {
   .dev-icon-item { flex-basis: 31%; }
   .work-timeline { --mark-width: 78px; }
   .work-timeline .org-mark { height: 48px; }
-  .brand-tile.university img { width: 38px; height: 38px; }
+  .work-timeline .brand-tile.university img { width: 44px; height: 44px; }
   .timeline-item { padding: 20px 16px; }
   .timeline-header { column-gap: 12px; }
   .timeline-header .org-mark { align-self: start; }
@@ -2176,7 +2182,7 @@ body::before {
 .timeline-role { color: var(--accent); }
 .timeline-item { padding: 26px; }
 .timeline-bullets li::before { background: var(--accent); }
-.work-timeline .brand-tile.duffield img { filter: none; width: 98px; height: auto; }
+.work-timeline .brand-tile.duffield img { filter: none; width: var(--mark-width); height: auto; }
 .duffield span { font-weight: 700; }
 .timeline-item:target { border-color: #88a6f58c; }
 .timeline-meta { max-width: 100%; }
